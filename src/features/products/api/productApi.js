@@ -10,7 +10,15 @@ export const productApi = {
         return data;
     },
     create: async (dataProduct) => {
-        const { data } = await api.post('/api/products/', dataProduct);
+        const formData = new FormData();
+        for (const key in dataProduct) {
+            formData.append(key, dataProduct[key]);
+        }
+        const { data } = await api.post('/api/products/', formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data'
+            }
+        });
         return data;
     },
     update: async (id, dataProduct) => {
@@ -19,5 +27,11 @@ export const productApi = {
     },
     remove: async (id) => {
         await api.delete(`/api/products/${id}`)
+    },
+    removeImage: async (productId, imageUrl) => {
+        const { data } = await api.patch(`/api/products/${productId}/remove-image`, { imageUrl });
+        return data;
     }
+
 }
+
